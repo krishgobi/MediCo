@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Web App</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- 🔹 Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo">🎓 Student Portal</div>
+      <button id="adminBtn" class="admin-button">🔐 Admin</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showLoginSection()">Login</a></li>
+      <li><a href="#">Important</a></li>
+      <li><a href="#">Exams</a></li>
+      <li><a href="#">Results</a></li>
+      <li><a href="#">History Records</a></li>
+      <li><a href="#">Fees</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 Main Content -->
+  <div class="container">
+    <h1>Welcome to Student Web App 👋</h1>
+    <p>Your gateway to academic excellence and digital learning.</p>
+    
+    <!-- User Login Section - Initially Hidden -->
+    <div class="user-login-section" id="loginSection" style="display: none;">
+      <form id="userLoginForm" class="user-login-form">
+        <div class="pin-input-group">
+          <label for="userPin">Enter your 4-digit PIN:</label>
+          <input type="password" id="userPin" name="pin" maxlength="4" 
+                 placeholder="••••" pattern="[0-9]{4}" required autocomplete="off">
+        </div>
+        <button type="submit" class="pin-login-btn">
+          🔐 Login
+        </button>
+      </form>
+      <p id="userLoginMessage" class="login-message"></p>
+    </div>
+    
+    <!-- Demo Section -->
+    <div class="demo-section">
+      <h3>Demo Backend Connection</h3>
+      <button id="helloBtn">Say Hello to Backend</button>
+      <p id="response"></p>
+    </div>
+  </div>
+
+  <!-- 🔹 Admin Login Modal -->
+  <div id="adminModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Admin Login</h2>
+      <form id="adminForm">
+        <div class="form-group">
+          <label for="adminUsername">Username:</label>
+          <input type="text" id="adminUsername" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password:</label>
+          <input type="password" id="adminPassword" name="password" required>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <p id="loginMessage" class="message"></p>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

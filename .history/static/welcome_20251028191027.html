@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Welcome - Student Portal</title>
+  <link rel="stylesheet" href="/static/welcome.css" />
+</head>
+<body>
+  <!-- 🔹 Navigation Bar -->
+  <nav class="user-navbar">
+    <div class="nav-container">
+      <div class="nav-brand" id="navBrand">
+        🎓 Medico Portal
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link">Important</a></li>
+        <li><a href="#" class="nav-link">Exams</a></li>
+        <li><a href="#" class="nav-link">Results</a></li>
+        <li><a href="#" class="nav-link">History Records</a></li>
+        <li><a href="#" class="nav-link">Fees</a></li>
+        <li><a href="#" class="nav-link" id="subjectsBtn">📚 Subjects</a></li>
+        <li><a href="#" class="nav-link" id="addHistoryBtn">📝 Add History</a></li>
+        <li><a href="#" class="nav-link" id="viewHistoryBtn">📋 View History</a></li>
+      </ul>
+      <div class="header-actions">
+        <button id="logoutUserBtn" class="logout-btn">� Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 Main Content -->
+  <main class="main-content">
+    <div class="welcome-message">
+      <h1 id="welcomeTitle">Welcome Back!</h1>
+      <p id="personalizedSubtitle">Loading...</p>
+      
+      <!-- User Profile Section -->
+      <div class="user-profile-section">
+        <div class="profile-info">
+          <div class="profile-item">
+            <span class="profile-label">📧 Email:</span>
+            <span id="userEmail" class="profile-value">Not provided</span>
+            <button id="editEmailBtn" class="edit-email-btn">✏️ Edit</button>
+          </div>
+        </div>
+        
+        <!-- Email Edit Form (Hidden by default) -->
+        <div id="emailEditForm" class="email-edit-form" style="display: none;">
+          <div class="form-group">
+            <label for="newEmailInput">
+              <span class="label-icon">📧</span>
+              Email Address
+            </label>
+            <input type="email" id="newEmailInput" placeholder="Enter your email address" />
+          </div>
+          <div class="form-actions">
+            <button id="saveEmailBtn" class="save-btn">💾 Save</button>
+            <button id="cancelEmailBtn" class="cancel-btn">❌ Cancel</button>
+          </div>
+          <div id="emailMessage" class="form-message"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🔹 Subjects Modal -->
+  <div id="subjectsModal" class="modal">
+    <div class="modal-content subjects-modal">
+      <span class="close" id="closeSubjects">&times;</span>
+      <h2>📚 Manage Subjects</h2>
+      
+      <!-- Add Subject Form -->
+      <div class="form-section">
+        <h3>Add New Subject</h3>
+        <form id="subjectForm" class="subject-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subjectName">
+                <span class="label-icon">📖</span>
+                Subject Name
+              </label>
+              <input type="text" id="subjectName" name="subjectName" required 
+                     placeholder="Enter subject name" autocomplete="off" />
+            </div>
+            
+            <div class="form-group">
+              <label for="staffName">
+                <span class="label-icon">👨‍🏫</span>
+                Staff Name (Optional)
+              </label>
+              <input type="text" id="staffName" name="staffName" 
+                     placeholder="Enter staff name" autocomplete="off" />
+            </div>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <span class="btn-icon">➕</span>
+            Add Subject
+          </button>
+        </form>
+        
+        <div id="subjectMessage" class="form-message"></div>
+      </div>
+      
+      <!-- Subjects List -->
+      <div class="subjects-list-section">
+        <h3>Your Subjects</h3>
+        <div id="subjectsGrid" class="subjects-grid">
+          <!-- Subjects will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Add History Modal -->
+  <div id="historyModal" class="modal">
+    <div class="modal-content history-modal">
+      <span class="close" id="closeHistory">&times;</span>
+      <h2>📝 Add Patient History</h2>
+      
+      <form id="addHistoryForm" class="history-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="historySubject">
+              <span class="label-icon">📚</span>
+              Subject
+            </label>
+            <select id="historySubject" name="subject_id" required>
+              <option value="">Select subject</option>
+              <!-- Options will be populated dynamically -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="patientName">
+              <span class="label-icon">👤</span>
+              Patient Name
+            </label>
+            <input type="text" id="patientName" name="patient_name" required 
+                   placeholder="Enter patient name" autocomplete="off" />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientAge">
+              <span class="label-icon">🎂</span>
+              Age
+            </label>
+            <input type="number" id="patientAge" name="patient_age" 
+                   placeholder="Enter age" min="1" max="150" />
+          </div>
+          
+          <div class="form-group">
+            <label for="patientGender">
+              <span class="label-icon">⚧</span>
+              Gender
+            </label>
+            <select id="patientGender" name="patient_gender">
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="conditionDescription">
+              <span class="label-icon">🩺</span>
+              Condition Description
+            </label>
+            <textarea id="conditionDescription" name="condition_description" rows="3"
+                     placeholder="Describe the medical condition..." autocomplete="off"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="diagnosis">
+              <span class="label-icon">🔍</span>
+              Diagnosis
+            </label>
+            <textarea id="diagnosis" name="diagnosis" rows="3"
+                     placeholder="Enter diagnosis..." autocomplete="off"></textarea>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="treatment">
+              <span class="label-icon">�</span>
+              Treatment
+            </label>
+            <textarea id="treatment" name="treatment" rows="3"
+                     placeholder="Enter treatment plan..." autocomplete="off"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="reminderDate">
+              <span class="label-icon">📅</span>
+              Reminder Date
+            </label>
+            <input type="date" id="reminderDate" name="reminder_date" />
+          </div>
+          
+          <div class="form-group">
+            <label for="reminderTime">
+              <span class="label-icon">⏰</span>
+              Reminder Time
+            </label>
+            <input type="time" id="reminderTime" name="reminder_time" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="historyFiles">
+            <span class="label-icon">�</span>
+            Attach File (PDF, Word, Text, Image)
+          </label>
+          <input type="file" id="historyFiles" name="file" 
+                 accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" />
+          <small class="file-info">Select one file to attach</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="notes">
+            <span class="label-icon">�</span>
+            Additional Notes
+          </label>
+          <textarea id="notes" name="notes" rows="4" 
+                    placeholder="Enter additional notes or observations..."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">
+          <span class="btn-icon">💾</span>
+          Save Medical History
+        </button>
+      </form>
+      
+      <div id="historyMessage" class="form-message"></div>
+    </div>
+  </div>
+
+  <!-- 🔹 View History Modal -->
+  <div id="viewHistoryModal" class="modal">
+    <div class="modal-content view-history-modal">
+      <span class="close" id="closeViewHistory">&times;</span>
+      <h2>📋 Your Medical History Records</h2>
+      
+      <div class="history-list-section">
+        <div id="historyGrid" class="history-grid">
+          <!-- Medical history records will be loaded here -->
+        </div>
+      </div>
+      
+      <div id="viewHistoryMessage" class="form-message"></div>
+    </div>
+  </div>
+
+  <script src="/static/welcome.js"></script>
+</body>
+</html>

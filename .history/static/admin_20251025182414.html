@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Student Portal</title>
+  <link rel="stylesheet" href="/static/admin.css" />
+</head>
+<body>
+  <!-- 🔹 Header -->
+  <header class="admin-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>🛡️ Admin Panel</h1>
+        <span class="admin-welcome">Welcome, Admin Gobi</span>
+      </div>
+      <div class="header-right">
+        <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 🔹 Navigation Tabs -->
+  <nav class="admin-nav">
+    <div class="nav-container">
+      <button class="nav-tab active" data-tab="users">👥 Users</button>
+      <button class="nav-tab" data-tab="add-user">➕ Add User</button>
+    </div>
+  </nav>
+
+  <!-- 🔹 Main Content -->
+  <main class="admin-main">
+    
+    <!-- Users Tab Content -->
+    <div id="users-tab" class="tab-content active">
+      <div class="content-header">
+        <h2>Manage Users</h2>
+        <p>View and manage all registered users</p>
+      </div>
+      
+      <div class="users-container">
+        <div class="users-header">
+          <div class="search-box">
+            <input type="text" id="searchUsers" placeholder="🔍 Search users..." />
+          </div>
+          <button id="refreshUsers" class="refresh-btn">🔄 Refresh</button>
+        </div>
+        
+        <div class="users-grid" id="usersGrid">
+          <!-- Users will be loaded here dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Add User Tab Content -->
+    <div id="add-user-tab" class="tab-content">
+      <div class="content-header">
+        <h2>Add New User</h2>
+        <p>Create a new user account with 4-digit PIN</p>
+      </div>
+      
+      <div class="form-container">
+        <form id="addUserForm" class="add-user-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newUsername">
+                <span class="label-icon">👤</span>
+                Username
+              </label>
+              <input type="text" id="newUsername" name="username" required 
+                     placeholder="Enter username" autocomplete="off" />
+            </div>
+            
+            <div class="form-group">
+              <label for="newPin">
+                <span class="label-icon">🔢</span>
+                4-Digit PIN
+              </label>
+              <input type="password" id="newPin" name="pin" required 
+                     placeholder="Enter 4-digit PIN" maxlength="4" 
+                     pattern="[0-9]{4}" autocomplete="off" />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="userRole">
+              <span class="label-icon">🎭</span>
+              User Role
+            </label>
+            <select id="userRole" name="role" required>
+              <option value="">Select role</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="staff">Staff</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <span class="btn-icon">✨</span>
+            Create User
+          </button>
+        </form>
+        
+        <div id="formMessage" class="form-message"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 🔹 Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content delete-modal">
+      <h3>⚠️ Confirm Deletion</h3>
+      <p>Are you sure you want to delete this user?</p>
+      <div class="user-info" id="deleteUserInfo"></div>
+      <div class="modal-actions">
+        <button id="confirmDelete" class="delete-confirm-btn">🗑️ Delete</button>
+        <button id="cancelDelete" class="cancel-btn">❌ Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
